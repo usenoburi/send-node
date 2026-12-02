@@ -4,8 +4,8 @@
     "description": "Official Node.js and TypeScript client for Noburi Send, the transactional email API. Includes webhook verification and a Next.js route handler.",
     "keywords": [
         "email",
-        "noburi",
         "nextjs",
+        "noburi",
         "transactional",
         "webhooks"
     ],
@@ -28,16 +28,34 @@
     "types": "./dist/index.d.cts",
     "exports": {
         ".": {
-            "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-            "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "require": {
+                "types": "./dist/index.d.cts",
+                "default": "./dist/index.cjs"
+            }
         },
         "./webhooks": {
-            "import": { "types": "./dist/webhooks.d.ts", "default": "./dist/webhooks.js" },
-            "require": { "types": "./dist/webhooks.d.cts", "default": "./dist/webhooks.cjs" }
+            "import": {
+                "types": "./dist/webhooks.d.ts",
+                "default": "./dist/webhooks.js"
+            },
+            "require": {
+                "types": "./dist/webhooks.d.cts",
+                "default": "./dist/webhooks.cjs"
+            }
         },
         "./next": {
-            "import": { "types": "./dist/next.d.ts", "default": "./dist/next.js" },
-            "require": { "types": "./dist/next.d.cts", "default": "./dist/next.cjs" }
+            "import": {
+                "types": "./dist/next.d.ts",
+                "default": "./dist/next.js"
+            },
+            "require": {
+                "types": "./dist/next.d.cts",
+                "default": "./dist/next.cjs"
+            }
         },
         "./package.json": "./package.json"
     },

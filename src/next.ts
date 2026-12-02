@@ -28,9 +28,15 @@ export interface WebhookHandlerOptions {
  */
 export function webhookHandler(options: WebhookHandlerOptions) {
     return async function POST(request: Request): Promise<Response> {
-        const secret = options.secret ?? process.env.NOBURI_SEND_WEBHOOK_SECRET ?? process.env.PULSESEND_WEBHOOK_SECRET;
+        const secret =
+            options.secret ??
+            process.env.NOBURI_SEND_WEBHOOK_SECRET ??
+            process.env.PULSESEND_WEBHOOK_SECRET;
         if (!secret) {
-            return Response.json({ error: 'Webhook secret is not configured.' }, { status: 500 });
+            return Response.json(
+                { error: 'Webhook secret is not configured.' },
+                { status: 500 },
+            );
         }
 
         const rawBody = new Uint8Array(await request.arrayBuffer());
@@ -47,7 +53,10 @@ export function webhookHandler(options: WebhookHandlerOptions) {
             if (error instanceof SignatureVerificationError) {
                 return Response.json({ error: error.message }, { status: 400 });
             }
-            return Response.json({ error: 'Invalid payload.' }, { status: 400 });
+            return Response.json(
+                { error: 'Invalid payload.' },
+                { status: 400 },
+            );
         }
 
         try {

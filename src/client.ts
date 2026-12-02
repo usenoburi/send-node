@@ -18,7 +18,9 @@ export class NoburiSend {
 
     constructor(apiKeyOrOptions?: string | ClientOptions) {
         const options =
-            typeof apiKeyOrOptions === 'string' ? { apiKey: apiKeyOrOptions } : (apiKeyOrOptions ?? {});
+            typeof apiKeyOrOptions === 'string'
+                ? { apiKey: apiKeyOrOptions }
+                : (apiKeyOrOptions ?? {});
         const http = new HttpClient(options);
 
         this.emails = new Emails(http);

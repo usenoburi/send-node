@@ -4,13 +4,16 @@ import type { WebhookEvent } from '../types.js';
 const encoder = new TextEncoder();
 
 function hex(buffer: ArrayBuffer): string {
-    return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    return [...new Uint8Array(buffer)]
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
 }
 
 function safeEqual(a: string, b: string): boolean {
     if (a.length !== b.length) return false;
     let diff = 0;
-    for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+    for (let i = 0; i < a.length; i++)
+        diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
     return diff === 0;
 }
 
@@ -27,7 +30,8 @@ export async function verify(
     secret: string,
     options: { tolerance?: number } = {},
 ): Promise<WebhookEvent> {
-    if (!header) throw new SignatureVerificationError('Missing signature header.');
+    if (!header)
+        throw new SignatureVerificationError('Missing signature header.');
 
     const parts = Object.fromEntries(
         header.split(',').map((part) => {
@@ -44,10 +48,13 @@ export async function verify(
 
     const tolerance = options.tolerance ?? 300;
     if (Math.abs(Date.now() / 1000 - timestamp) > tolerance) {
-        throw new SignatureVerificationError('Signature timestamp outside the tolerance.');
+        throw new SignatureVerificationError(
+            'Signature timestamp outside the tolerance.',
+        );
     }
 
-    const body = typeof rawBody === 'string' ? encoder.encode(rawBody) : rawBody;
+    const body =
+        typeof rawBody === 'string' ? encoder.encode(rawBody) : rawBody;
     const key = await crypto.subtle.importKey(
         'raw',
         encoder.encode(secret),

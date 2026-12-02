@@ -54,7 +54,9 @@ export class HttpClient {
         }
 
         const apiKey =
-            options.apiKey ?? env('NOBURI_SEND_API_KEY') ?? env('PULSESEND_API_KEY');
+            options.apiKey ??
+            env('NOBURI_SEND_API_KEY') ??
+            env('PULSESEND_API_KEY');
 
         if (!apiKey) {
             throw new Error(
@@ -118,19 +120,33 @@ export class HttpClient {
                         : ((await response.json()) as T);
                 }
 
-                const retriable = response.status === 429 || response.status >= 500;
+                const retriable =
+                    response.status === 429 || response.status >= 500;
 
                 if (retriable && !last) {
-                    await sleep(this.delay(attempt, response.headers.get('Retry-After')));
+                    await sleep(
+                        this.delay(
+                            attempt,
+                            response.headers.get('Retry-After'),
+                        ),
+                    );
                     continue;
                 }
 
                 throw await this.toError(response);
             } catch (error) {
-                if (error instanceof Error && error.name === 'AbortError' && input.options?.signal?.aborted) {
+                if (
+                    error instanceof Error &&
+                    error.name === 'AbortError' &&
+                    input.options?.signal?.aborted
+                ) {
                     throw error;
                 }
-                if (error instanceof ConnectionError || !(error instanceof Error) || 'status' in error) {
+                if (
+                    error instanceof ConnectionError ||
+                    !(error instanceof Error) ||
+                    'status' in error
+                ) {
                     throw error;
                 }
                 if (!last) {
@@ -156,8 +172,11 @@ export class HttpClient {
 
     private delay(attempt: number, retryAfter: string | null): number {
         const seconds = retryAfter ? Number(retryAfter) : NaN;
-        if (Number.isFinite(seconds) && seconds >= 0) return Math.min(seconds, 30) * 1000;
-        return Math.min(500 * 2 ** attempt, 8000) * (0.75 + Math.random() * 0.5);
+        if (Number.isFinite(seconds) && seconds >= 0)
+            return Math.min(seconds, 30) * 1000;
+        return (
+            Math.min(500 * 2 ** attempt, 8000) * (0.75 + Math.random() * 0.5)
+        );
     }
 
     private async toError(response: Response) {
@@ -178,7 +197,11 @@ export class HttpClient {
             param: e.param ?? null,
             docUrl: e.doc_url ?? null,
             requestId: response.headers.get('X-Request-Id'),
-            retryAfter: Number.isFinite(retryAfter) && response.headers.has('Retry-After') ? retryAfter : null,
+            retryAfter:
+                Number.isFinite(retryAfter) &&
+                response.headers.has('Retry-After')
+                    ? retryAfter
+                    : null,
         });
     }
 }
