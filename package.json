@@ -9,11 +9,11 @@
         "transactional",
         "webhooks"
     ],
-    "homepage": "https://github.com/usenoburi/pulsesend-node#readme",
+    "homepage": "https://github.com/usenoburi/send-node#readme",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/usenoburi/pulsesend-node.git"
+        "url": "git+https://github.com/usenoburi/send-node.git"
     },
     "files": [
         "dist",
