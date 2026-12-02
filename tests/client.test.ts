@@ -97,10 +97,10 @@ describe('files', () => {
 
 describe('construction', () => {
     it('requires an API key', () => {
-        const saved = { a: process.env.NOBURI_API_KEY, b: process.env.PULSESEND_API_KEY };
-        delete process.env.NOBURI_API_KEY;
+        const saved = { a: process.env.NOBURI_SEND_API_KEY, b: process.env.PULSESEND_API_KEY };
+        delete process.env.NOBURI_SEND_API_KEY;
         delete process.env.PULSESEND_API_KEY;
-        expect(() => new NoburiSend()).toThrow(/NOBURI_API_KEY/);
-        Object.assign(process.env, Object.fromEntries(Object.entries({ NOBURI_API_KEY: saved.a, PULSESEND_API_KEY: saved.b }).filter(([, v]) => v)));
+        expect(() => new NoburiSend()).toThrow(/NOBURI_SEND_API_KEY/);
+        Object.assign(process.env, Object.fromEntries(Object.entries({ NOBURI_SEND_API_KEY: saved.a, PULSESEND_API_KEY: saved.b }).filter(([, v]) => v)));
     });
 });

@@ -4,9 +4,9 @@ export const VERSION = '0.1.0';
 const DEFAULT_BASE_URL = 'https://send.noburi.space';
 
 export interface ClientOptions {
-    /** API key, `ps_live_…` or `ps_test_…`. Defaults to NOBURI_API_KEY, then PULSESEND_API_KEY. */
+    /** API key, `ps_live_…` or `ps_test_…`. Defaults to NOBURI_SEND_API_KEY, then PULSESEND_API_KEY. */
     apiKey?: string;
-    /** Defaults to NOBURI_BASE_URL, then https://send.noburi.space. The client adds /api/v1. */
+    /** Defaults to NOBURI_SEND_BASE_URL, then https://send.noburi.space. The client adds /api/v1. */
     baseUrl?: string;
     /** Milliseconds before a request is abandoned. Default 30 000. */
     timeout?: number;
@@ -54,18 +54,18 @@ export class HttpClient {
         }
 
         const apiKey =
-            options.apiKey ?? env('NOBURI_API_KEY') ?? env('PULSESEND_API_KEY');
+            options.apiKey ?? env('NOBURI_SEND_API_KEY') ?? env('PULSESEND_API_KEY');
 
         if (!apiKey) {
             throw new Error(
-                'Noburi Send: pass an apiKey or set the NOBURI_API_KEY environment variable.',
+                'Noburi Send: pass an apiKey or set the NOBURI_SEND_API_KEY environment variable.',
             );
         }
 
         this.apiKey = apiKey;
         this.baseUrl = (
             options.baseUrl ??
-            env('NOBURI_BASE_URL') ??
+            env('NOBURI_SEND_BASE_URL') ??
             env('PULSESEND_BASE_URL') ??
             DEFAULT_BASE_URL
         ).replace(/\/+$/, '');

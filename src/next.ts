@@ -4,7 +4,7 @@ import type { WebhookEvent, WebhookEventType } from './types.js';
 type Handler = (event: WebhookEvent) => void | Promise<void>;
 
 export interface WebhookHandlerOptions {
-    /** Signing secret of the endpoint. Defaults to NOBURI_WEBHOOK_SECRET. */
+    /** Signing secret of the endpoint. Defaults to NOBURI_SEND_WEBHOOK_SECRET. */
     secret?: string;
     /** Called for every verified event. */
     onEvent?: Handler;
@@ -28,7 +28,7 @@ export interface WebhookHandlerOptions {
  */
 export function webhookHandler(options: WebhookHandlerOptions) {
     return async function POST(request: Request): Promise<Response> {
-        const secret = options.secret ?? process.env.NOBURI_WEBHOOK_SECRET;
+        const secret = options.secret ?? process.env.NOBURI_SEND_WEBHOOK_SECRET ?? process.env.PULSESEND_WEBHOOK_SECRET;
         if (!secret) {
             return Response.json({ error: 'Webhook secret is not configured.' }, { status: 500 });
         }

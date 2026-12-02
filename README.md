@@ -12,7 +12,7 @@ npm i @noburi/send
 ```ts
 import { NoburiSend } from '@noburi/send';
 
-const noburi = new NoburiSend(process.env.NOBURI_API_KEY); // ps_live_… or ps_test_…
+const noburi = new NoburiSend(process.env.NOBURI_SEND_API_KEY); // ps_live_… or ps_test_…
 
 const email = await noburi.emails.send(
     {
@@ -25,7 +25,7 @@ const email = await noburi.emails.send(
 );
 ```
 
-Options: `apiKey` (else `NOBURI_API_KEY`), `baseUrl` (else `NOBURI_BASE_URL`), `timeout` (30 s), `maxRetries` (2), `fetch`.
+Options: `apiKey` (else `NOBURI_SEND_API_KEY`), `baseUrl` (else `NOBURI_SEND_BASE_URL`), `timeout` (30 s), `maxRetries` (2), `fetch`.
 Fields stay in snake_case, exactly like the API. A `ps_test_` key delivers nothing.
 
 Resources: `emails`, `domains`, `templates`, `webhooks`, `files`. `list()` returns one page when awaited, and walks every page with `for await`:
@@ -46,7 +46,7 @@ import { verify } from '@noburi/send/webhooks';
 const event = await verify(
     rawBody,
     request.headers.get('x-pulsesend-signature'),
-    process.env.NOBURI_WEBHOOK_SECRET!,
+    process.env.NOBURI_SEND_WEBHOOK_SECRET!,
 );
 ```
 
@@ -59,7 +59,7 @@ const event = await verify(
 import { webhookHandler } from '@noburi/send/next';
 
 export const POST = webhookHandler({
-    // secret defaults to NOBURI_WEBHOOK_SECRET
+    // secret defaults to NOBURI_SEND_WEBHOOK_SECRET
     on: {
         'email.bounced': async (event) => {
             /* … */
